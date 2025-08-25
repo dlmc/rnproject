@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, Button } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 const ChannelScreen = () => {
@@ -17,6 +17,16 @@ const ChannelScreen = () => {
     ]);
   };
 
+    React.useEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity onPress={addChannel} style={{ marginRight: 12 }}>
+          <Text style={{ fontSize: 28, color: '#007bff', fontWeight: 'bold' }}>+</Text>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation, addChannel]);
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -31,29 +41,12 @@ const ChannelScreen = () => {
         )}
       />
 
-      <TouchableOpacity onPress={addChannel} style={styles.addChannelRow}>
-        <Text style={styles.addChannelText}>+ Add Channel</Text>
-      </TouchableOpacity>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', padding: 16 },
-  addChannelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderBottomWidth: 1,
-    borderColor: '#eee',
-    justifyContent: 'center',
-    backgroundColor: '#f9f9f9',
-  },
-  addChannelText: {
-    fontSize: 18,
-    color: '#007bff',
-    fontWeight: 'bold',
-  },
   channelItem: { padding: 12, borderBottomWidth: 1, borderColor: '#eee' },
   channelName: { fontSize: 18, fontWeight: 'bold' },
   channelDesc: { fontSize: 14, color: '#666' },
