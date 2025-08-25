@@ -1,18 +1,26 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
 
-const LoginScreen = () => {
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+type RootStackParamList = {
+  Login: undefined;
+  Chat: undefined;
+};
+
+const LoginScreen = ({ onLogin }: { onLogin: () => void }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const handleLogin = () => {
-    // Simple validation
     if (username === '' || password === '') {
       Alert.alert('Error', 'Please enter both username and password');
       return;
     }
     // TODO: Add authentication logic here
-    Alert.alert('Success', `Welcome, ${username}!`);
+    onLogin();
   };
 
   return (
