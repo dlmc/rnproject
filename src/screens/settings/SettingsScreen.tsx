@@ -1,35 +1,59 @@
 import React from 'react';
-import { View, Text, Button, TouchableOpacity } from 'react-native';
+import { View, Text, Button, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 interface SettingsScreenProps {
-    onLogout: () => void;
+  onLogout: () => void;
 }
 
 const SettingsScreen: React.FC<SettingsScreenProps> = ({ onLogout }) => {
-    const navigation = useNavigation<any>();
-    return (
-        <View style={{ flex: 1, backgroundColor: '#fff', padding: 24 }}>
-            <View style={{ marginBottom: 16 }}>
-                <TouchableOpacity
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderColor: '#eee' }}
-                    onPress={() => navigation.navigate('Device')}
-                >
-                    <Text style={{ fontSize: 18, flex: 1 }}>Device</Text>
-                </TouchableOpacity>
-            </View>
-            <View style={{ marginBottom: 16 }}>
-                <TouchableOpacity
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderColor: '#eee' }}
-                    onPress={() => navigation.navigate('Account')}
-                >
-                    <Text style={{ fontSize: 18, flex: 1 }}>Account</Text>
-                </TouchableOpacity>
-            </View>
-            <View style={{ flex: 1 }} />
-            <Button title="Logout" color="#d9534f" onPress={onLogout} />
-        </View>
-    );
+  const navigation = useNavigation<any>();
+  return (
+    <View style={styles.container}>
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.row} onPress={() => navigation.navigate('Account')}>
+          <Text style={styles.rowText}>Account</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.row} onPress={() => navigation.navigate('Device')}>
+          <Text style={styles.rowText}>Device</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.row} onPress={() => navigation.navigate('Channel')}>
+          <Text style={styles.rowText}>Channel</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.flexSpacer} />
+      <Button title="Logout" color="#d9534f" onPress={onLogout} />
+    </View>
+  );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    padding: 24,
+  },
+  section: {
+    marginBottom: 8,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderColor: '#eee',
+  },
+  rowText: {
+    fontSize: 16,
+    flex: 1,
+  },
+  flexSpacer: {
+    flex: 1,
+  },
+});
 
 export default SettingsScreen;

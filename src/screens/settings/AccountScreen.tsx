@@ -11,10 +11,6 @@ const AccountScreen = () => {
     avatar: 'https://i.pravatar.cc/100?img=3',
   };
 
-  const handleBack = () => {
-  navigation.navigate('Settings');
-  };
-
   return (
     <View style={styles.container}>
       <Image source={{ uri: user.avatar }} style={styles.avatar} />

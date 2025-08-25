@@ -6,7 +6,7 @@ import * as React from 'react';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from './src/screens/LoginScreen';
-import ChatScreen from './src/screens/ChatScreen';
+import {ChatsNavigator} from './src/screens/chats/ChatsNavigator';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SettingsNavigator } from './src/screens/settings/SettingsNavigator';
 
@@ -35,7 +35,7 @@ function MeScreen() {
 function MainTabs({ onLogout }: { onLogout: () => void }) {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Chat" component={ChatScreen} />
+      <Tab.Screen name="Chats" component={ChatsNavigator} options={{ headerShown: false }} />
       <Tab.Screen name="Contacts" component={ContactsScreen} />
       <Tab.Screen name="Me" component={MeScreen} />
       <Tab.Screen name="Settings" options={{ headerShown: false }}>

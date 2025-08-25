@@ -17,10 +17,6 @@ const DeviceScreen = () => {
     ]);
   };
 
-  const handleBack = () => {
-  navigation.navigate('Settings');
-  };
-
   return (
     <View style={styles.container}>
       <FlatList
